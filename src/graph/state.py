@@ -47,6 +47,10 @@ class ResearchState(TypedDict):
     answer: str                         # 最终回答
     sources: List[str]                  # 引用的来源文件列表
 
+    # ── Memory (Phase 4) ──────────────────────────────────
+    conversation_context: str           # 对话上下文（格式化的历史对话）
+    session_context: str                # 会话上下文（用户偏好、活跃文档等）
+
     # ── 流程追踪 ──────────────────────────────────────────
     steps: List[str]                    # 已执行的步骤记录（用于调试/展示）
     error: Optional[str]                # 错误信息（None表示无错误）

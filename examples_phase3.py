@@ -10,7 +10,7 @@ from src.graph import GraphNodes, ResearchWorkflow
 
 # 加载环境变量
 load_dotenv()
-OPENAI_API_KEY = os.getenv('OPENAI_API_KEY')
+OPENAI_API_KEY = None
 
 
 def setup_workflow():
@@ -250,9 +250,6 @@ def example_6_error_handling():
 
 
 if __name__ == "__main__":
-    if not OPENAI_API_KEY:
-        print("错误：请先配置OPENAI_API_KEY环境变量")
-        exit(1)
 
     print("\n" + "=" * 60)
     print("Phase 3: LangGraph工作流示例")

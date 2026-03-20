@@ -9,7 +9,7 @@ from src.tools import ToolManager
 
 # 加载环境变量
 load_dotenv()
-OPENAI_API_KEY = os.getenv('OPENAI_API_KEY')
+API_KEY = None
 
 
 def example_1_document_summarization():
@@ -25,7 +25,7 @@ def example_1_document_summarization():
 
     tool_manager = ToolManager(
         vector_store=vector_store,
-        openai_api_key=OPENAI_API_KEY
+        openai_api_key=API_KEY
     )
 
     # 1. 标准总结
@@ -66,7 +66,7 @@ def example_2_key_information_extraction():
 
     tool_manager = ToolManager(
         vector_store=vector_store,
-        openai_api_key=OPENAI_API_KEY
+        openai_api_key=API_KEY
     )
 
     # 1. 提取关键要点
@@ -103,7 +103,7 @@ def example_3_document_comparison():
 
     tool_manager = ToolManager(
         vector_store=vector_store,
-        openai_api_key=OPENAI_API_KEY
+        openai_api_key=API_KEY
     )
 
     # 使用查询对比（如果有多个文档）
@@ -128,7 +128,7 @@ def example_4_advanced_search():
 
     tool_manager = ToolManager(
         vector_store=vector_store,
-        openai_api_key=OPENAI_API_KEY
+        openai_api_key=API_KEY
     )
 
     # 1. 基本搜索
@@ -162,7 +162,7 @@ def example_5_complete_workflow():
 
     tool_manager = ToolManager(
         vector_store=vector_store,
-        openai_api_key=OPENAI_API_KEY
+        openai_api_key=API_KEY
     )
 
     topic = "深度学习"
@@ -210,7 +210,7 @@ def example_6_tool_chaining():
 
     tool_manager = ToolManager(
         vector_store=vector_store,
-        openai_api_key=OPENAI_API_KEY
+        openai_api_key=API_KEY
     )
 
     # 场景：分析并对比机器学习的不同类型
@@ -257,9 +257,6 @@ def example_6_tool_chaining():
 
 
 if __name__ == "__main__":
-    if not OPENAI_API_KEY:
-        print("错误：请先配置OPENAI_API_KEY环境变量")
-        exit(1)
 
     print("\n" + "=" * 60)
     print("Phase 2 工具示例")

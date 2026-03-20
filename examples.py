@@ -23,7 +23,8 @@ def example_1_simple_usage():
 
     # 加载文档
     documents = load_and_process_documents("./data/documents")
-    if not documents:return
+    if not documents:
+        return
 
     # 创建RAG系统
     rag = SimpleRAG(
